@@ -1020,7 +1020,12 @@ final class Lang_Attribute_Blocks {
 			'nakedcatplugins_lang_attr_section',
 			__( 'Language Attribute for Container Blocks and Pages/Posts', 'lang-attribute-blocks' ),
 			array( $this, 'settings_section_callback' ),
-			'writing'
+			'writing',
+			array(
+				// Anchor for the redirect after activation
+				'before_section' => '<div id="nakedcatplugins-lang-attr-settings">',
+				'after_section'  => '</div>',
+			)
 		);
 
 		// Add settings field

@@ -1,4 +1,5 @@
 <?xml version="1.0"?>
+<!-- Run through ~/.claude/skills/nakedcat-plugin-tests/bin/run-tests.sh -->
 <phpunit
 	bootstrap="tests/bootstrap.php"
 	colors="true"

@@ -26,6 +26,11 @@
 	<arg name="colors"/>
 
 	<config name="minimum_supported_wp_version" value="6.6"/>
+	<!-- PHP versions to check compatibility with: the plugin's Requires PHP and up -->
+	<config name="testVersion" value="7.2-"/>
+
+	<!-- PHP cross-version compatibility -->
+	<rule ref="PHPCompatibilityWP"/>
 
 	<!-- WordPress Coding Standards -->
 	<rule ref="WordPress">

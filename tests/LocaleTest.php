@@ -93,19 +93,19 @@ final class LocaleTest extends TestCase {
 	public static function codes(): array {
 		$all = array( 'en_US', 'pt_PT', 'pt_PT_ao90', 'pt_BR', 'pt_AO', 'de_DE', 'zh_CN', 'zh_TW', 'sr_RS', 'fr_FR' );
 		return array(
-			'region'                      => array( 'pt-PT', $all, 'pt_PT' ),
-			'region, other case'          => array( 'pt-br', $all, 'pt_BR' ),
-			'WordPress style'             => array( 'pt_AO', $all, 'pt_AO' ),
-			'no region, default locale'   => array( 'pt', $all, 'pt_PT' ),
-			'no region, German'           => array( 'de', $all, 'de_DE' ),
-			'English'                     => array( 'en', $all, 'en_US' ),
-			'Chinese traditional script'  => array( 'zh-Hant', $all, 'zh_TW' ),
-			'Chinese simplified script'   => array( 'zh-Hans', $all, 'zh_CN' ),
-			'script and region'           => array( 'sr-Latn-RS', $all, 'sr_RS' ),
-			'region missing, same lang'   => array( 'pt-AO', array( 'en_US', 'pt_PT' ), 'pt_PT' ),
-			'region missing, other'       => array( 'de-AT', $all, 'de_DE' ),
-			'language missing'            => array( 'ja', $all, null ),
-			'empty'                       => array( '', $all, null ),
+			'region'                     => array( 'pt-PT', $all, 'pt_PT' ),
+			'region, other case'         => array( 'pt-br', $all, 'pt_BR' ),
+			'WordPress style'            => array( 'pt_AO', $all, 'pt_AO' ),
+			'no region, default locale'  => array( 'pt', $all, 'pt_PT' ),
+			'no region, German'          => array( 'de', $all, 'de_DE' ),
+			'English'                    => array( 'en', $all, 'en_US' ),
+			'Chinese traditional script' => array( 'zh-Hant', $all, 'zh_TW' ),
+			'Chinese simplified script'  => array( 'zh-Hans', $all, 'zh_CN' ),
+			'script and region'          => array( 'sr-Latn-RS', $all, 'sr_RS' ),
+			'region missing, same lang'  => array( 'pt-AO', array( 'en_US', 'pt_PT' ), 'pt_PT' ),
+			'region missing, other'      => array( 'de-AT', $all, 'de_DE' ),
+			'language missing'           => array( 'ja', $all, null ),
+			'empty'                      => array( '', $all, null ),
 		);
 	}
 
@@ -136,9 +136,9 @@ final class LocaleTest extends TestCase {
 	public function test_switches_to_the_page_locale(): void {
 		$this->assertContains( 'pt_BR', get_available_languages(), 'The install needs pt_BR.' );
 		add_filter( Lang_Attribute_Blocks_Locale::FILTER, '__return_true' );
-		$this->set_private( 'website_language', null );
+		$this->set_property( $this->plugin, 'website_language', null );
 		$website = $this->plugin->get_website_language();
-		$this->set_private( 'website_language', null );
+		$this->set_property( $this->plugin, 'website_language', null );
 
 		$this->go_to_page( $this->create_page( 'pt-BR' ) );
 		$this->locale->switch_to_page_locale();

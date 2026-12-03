@@ -110,7 +110,7 @@ final class ListedPostTest extends TestCase {
 	 * In a block theme's Query Loop, the Post Title block gets the attribute on its own element.
 	 */
 	public function test_post_title_block_in_query_loop(): void {
-		$post_id  = $this->create_page( 'pt-PT', 'ltr' );
+		$post_id = $this->create_page( 'pt-PT', 'ltr' );
 		$this->go_to_list( array( $post_id ) );
 		$block    = array(
 			'blockName'    => 'core/post-title',
