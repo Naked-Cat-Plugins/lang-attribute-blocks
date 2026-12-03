@@ -9,7 +9,7 @@
  * Text Domain:          lang-attribute-blocks
  * Requires at least:    6.6
  * Tested up to:         7.1
- * Requires PHP:         7.2
+ * Requires PHP:         7.4
  * License:              GPLv3
  **/
 

@@ -27,7 +27,7 @@
 
 	<config name="minimum_supported_wp_version" value="6.6"/>
 	<!-- PHP versions to check compatibility with: the plugin's Requires PHP and up -->
-	<config name="testVersion" value="7.2-"/>
+	<config name="testVersion" value="7.4-"/>
 
 	<!-- PHP cross-version compatibility -->
 	<rule ref="PHPCompatibilityWP"/>
