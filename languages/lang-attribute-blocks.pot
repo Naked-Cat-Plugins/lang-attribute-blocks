@@ -2,21 +2,21 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Language Attribute for Container Blocks and Pages/Posts 3.4\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lang-attribute-blocks\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-20T12:03:55+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.13.0-alpha-2616ff0\n"
+"POT-Creation-Date: 2026-12-03T17:24:46+00:00\n"
+"Project-Id-Version: Language Attribute for Container Blocks and Pages/Posts 3.5\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lang-attribute-blocks\n"
 "X-Domain: lang-attribute-blocks\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: lang-attribute-blocks.php:3
-#: includes/class-lang-attribute-blocks.php:1021
+#: includes/class-lang-attribute-blocks.php:1045
 msgid "Language Attribute for Container Blocks and Pages/Posts"
 msgstr ""
 
@@ -40,26 +40,26 @@ msgstr ""
 msgid "https://nakedcatplugins.com"
 msgstr ""
 
-#: includes/class-lang-attribute-blocks-locale.php:389
+#: includes/class-lang-attribute-blocks-locale.php:393
 msgid "Installing translations…"
 msgstr ""
 
 #. translators: %s: comma-separated list of WordPress locales, e.g. pt_PT, pt_BR
-#: includes/class-lang-attribute-blocks-locale.php:400
+#: includes/class-lang-attribute-blocks-locale.php:404
 #, php-format
 msgid "Download translations (%s)"
 msgstr ""
 
-#: includes/class-lang-attribute-blocks-locale.php:580
+#: includes/class-lang-attribute-blocks-locale.php:584
 msgid "Sorry, you are not allowed to install languages on this site."
 msgstr ""
 
-#: includes/class-lang-attribute-blocks-locale.php:614
+#: includes/class-lang-attribute-blocks-locale.php:618
 msgid "All the languages used by your pages and posts are installed."
 msgstr ""
 
 #. translators: %s: comma-separated list of WordPress locales, e.g. pt_PT, pt_BR
-#: includes/class-lang-attribute-blocks-locale.php:621
+#: includes/class-lang-attribute-blocks-locale.php:625
 #, php-format
 msgid "Installing %s in the background. The translations appear within a few minutes, and WordPress keeps them up to date from then on."
 msgstr ""
@@ -73,127 +73,141 @@ msgstr ""
 
 #. translators: %s: The website's default language code
 #: includes/class-lang-attribute-blocks.php:865
-#: includes/class-lang-attribute-blocks.php:1114
-#: includes/class-lang-attribute-blocks.php:1305
+#: includes/class-lang-attribute-blocks.php:1147
+#: includes/class-lang-attribute-blocks.php:1338
 #, php-format
 msgid "%s (default website language)"
 msgstr ""
 
-#: includes/class-lang-attribute-blocks.php:1029
+#: includes/class-lang-attribute-blocks.php:1058
 msgid "Highlight blocks with lang attribute"
 msgstr ""
 
-#: includes/class-lang-attribute-blocks.php:1043
+#: includes/class-lang-attribute-blocks.php:1072
 msgid "Configure Language Attribute for Container Blocks and Pages/Posts plugin settings."
 msgstr ""
 
-#: includes/class-lang-attribute-blocks.php:1056
+#: includes/class-lang-attribute-blocks.php:1085
 msgid "Show visual outline around blocks that have a language attribute set"
 msgstr ""
 
-#: includes/class-lang-attribute-blocks.php:1059
+#: includes/class-lang-attribute-blocks.php:1088
 msgid "When enabled, blocks with a language attribute will be visually highlighted with a red dashed outline in both the editor and frontend (only for Administrators and Editors)."
 msgstr ""
 
-#: includes/class-lang-attribute-blocks.php:1088
-#: build/document.js:2
-#: src/document.js:93
-msgid "Page Language"
+#. translators: %s: Post type singular name, like Page, Post or Product
+#: includes/class-lang-attribute-blocks.php:1119
+#: build/document.js:3
+#: src/document.js:101
+#, js-format,php-format
+msgid "%s Language"
 msgstr ""
 
-#: includes/class-lang-attribute-blocks.php:1120
-#: build/document.js:2
+#: includes/class-lang-attribute-blocks.php:1153
+#: build/document.js:3
 #: build/index.js:1
-#: src/document.js:96
-#: src/index.js:48
+#: src/document.js:107
+#: src/index.js:50
 msgid "Language Code"
 msgstr ""
 
-#: includes/class-lang-attribute-blocks.php:1125
+#: includes/class-lang-attribute-blocks.php:1158
 #: build/document.js:2
-#: src/document.js:84
+#: src/document.js:88
 msgid "Valid language code for this page/post, like “fr” or “pt-PT”, if different from the website's main language (shown as a placeholder) - This overrides the HTML language attribute"
 msgstr ""
 
-#: includes/class-lang-attribute-blocks.php:1130
-#: build/document.js:2
+#: includes/class-lang-attribute-blocks.php:1163
+#: build/document.js:3
 #: build/index.js:1
-#: src/document.js:106
-#: src/index.js:55
+#: src/document.js:117
+#: src/index.js:57
 msgid "Text Direction"
 msgstr ""
 
-#: includes/class-lang-attribute-blocks.php:1134
-#: includes/class-lang-attribute-blocks.php:1322
-#: includes/class-lang-attribute-blocks.php:1374
-#: build/document.js:2
+#: includes/class-lang-attribute-blocks.php:1167
+#: includes/class-lang-attribute-blocks.php:1355
+#: includes/class-lang-attribute-blocks.php:1407
+#: build/document.js:3
 #: build/index.js:1
-#: src/document.js:109
-#: src/index.js:58
+#: src/document.js:120
+#: src/index.js:60
 msgid "Left to right"
 msgstr ""
 
-#: includes/class-lang-attribute-blocks.php:1137
-#: includes/class-lang-attribute-blocks.php:1286
-#: includes/class-lang-attribute-blocks.php:1323
-#: includes/class-lang-attribute-blocks.php:1375
-#: build/document.js:2
+#: includes/class-lang-attribute-blocks.php:1170
+#: includes/class-lang-attribute-blocks.php:1319
+#: includes/class-lang-attribute-blocks.php:1356
+#: includes/class-lang-attribute-blocks.php:1408
+#: build/document.js:3
 #: build/index.js:1
-#: src/document.js:110
-#: src/index.js:59
+#: src/document.js:121
+#: src/index.js:61
 msgid "Right to left"
 msgstr ""
 
-#: includes/class-lang-attribute-blocks.php:1251
-#: includes/class-lang-attribute-blocks.php:1313
-#: includes/class-lang-attribute-blocks.php:1355
+#: includes/class-lang-attribute-blocks.php:1284
+#: includes/class-lang-attribute-blocks.php:1346
+#: includes/class-lang-attribute-blocks.php:1388
 msgid "Language"
 msgstr ""
 
-#: includes/class-lang-attribute-blocks.php:1320
-#: includes/class-lang-attribute-blocks.php:1371
+#: includes/class-lang-attribute-blocks.php:1353
+#: includes/class-lang-attribute-blocks.php:1404
 msgid "Direction"
 msgstr ""
 
 #. translators: %s: The website's default language code
-#: includes/class-lang-attribute-blocks.php:1365
+#: includes/class-lang-attribute-blocks.php:1398
 #, php-format
 msgid "Leave empty to keep each item’s current language. Items without a language use their template’s or the website’s default (%s)."
 msgstr ""
 
 #. translators: %s: The website's default language code
-#: includes/class-lang-attribute-blocks.php:1384
+#: includes/class-lang-attribute-blocks.php:1417
 #, php-format
 msgid "Remove the language and direction, and use the template or website default (%s)"
 msgstr ""
 
-#: includes/class-lang-attribute-blocks.php:1515
+#: includes/class-lang-attribute-blocks.php:1548
 msgid "Settings"
 msgstr ""
 
 #. translators: %s: The template's default language code
 #: build/document.js:2
-#: src/document.js:78
+#: src/document.js:82
 #, js-format
 msgid "%s (default template language)"
 msgstr ""
 
 #: build/document.js:2
-#: src/document.js:83
+#: src/document.js:87
 msgid "Valid language code for this template, like “fr” or “pt-PT”, if different from the website's main language (shown as a placeholder) - This overrides the HTML language attribute on all posts set to this template, unless overridden at the post level"
 msgstr ""
 
 #: build/document.js:2
-#: src/document.js:93
+#: src/document.js:98
 msgid "Template Language"
 msgstr ""
 
+#: build/document.js:3
+#: src/document.js:102
+msgid "Page"
+msgstr ""
+
 #: build/index.js:1
-#: src/index.js:44
+#: src/index.js:46
 msgid "Block Language"
 msgstr ""
 
 #: build/index.js:1
-#: src/index.js:52
+#: src/index.js:54
 msgid "Valid language code for this block, like “fr” or “pt-PT”, if different from the website's or page's main language (shown as a placeholder)"
+msgstr ""
+
+#. translators: 1: Block name, like Group, 2: Block language code, like pt-PT
+#: build/index.js:2
+#: src/index.js:164
+#, js-format
+msgid "%1$s (%2$s)"
 msgstr ""
