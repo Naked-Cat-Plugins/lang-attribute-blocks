@@ -425,7 +425,7 @@ final class Lang_Attribute_Blocks_Locale {
 		if ( '_nakedcatplugins_page_lang' !== $meta_key || ! $this->is_enabled() ) {
 			return;
 		}
-		$lang = $this->plugin->sanitize_lang_code( get_post_meta( (int) $post_id, '_nakedcatplugins_page_lang', true ) );
+		$lang   = $this->plugin->sanitize_lang_code( get_post_meta( (int) $post_id, '_nakedcatplugins_page_lang', true ) );
 		$locale = str_replace( '-', '_', $lang );
 		// A language with no region is the language's default locale: pt is pt_PT.
 		if ( false === strpos( $locale, '_' ) ) {

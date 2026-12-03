@@ -21,13 +21,31 @@ final class YoastTest extends TestCase {
 	 */
 	private function graph(): array {
 		return array(
-			array( '@type' => 'WebPage', 'inLanguage' => 'en-US' ),
-			array( '@type' => 'Article', 'inLanguage' => 'en-US' ),
-			array( '@type' => 'ImageObject', 'inLanguage' => 'en-US' ),
-			array( '@type' => array( 'WebPage', 'FAQPage' ), 'inLanguage' => 'en-US' ),
+			array(
+				'@type'      => 'WebPage',
+				'inLanguage' => 'en-US',
+			),
+			array(
+				'@type'      => 'Article',
+				'inLanguage' => 'en-US',
+			),
+			array(
+				'@type'      => 'ImageObject',
+				'inLanguage' => 'en-US',
+			),
+			array(
+				'@type'      => array( 'WebPage', 'FAQPage' ),
+				'inLanguage' => 'en-US',
+			),
 			array( '@type' => 'BreadcrumbList' ),
-			array( '@type' => 'WebSite', 'inLanguage' => 'en-US' ),
-			array( '@type' => array( 'Organization', 'Brand' ), 'inLanguage' => 'en-US' ),
+			array(
+				'@type'      => 'WebSite',
+				'inLanguage' => 'en-US',
+			),
+			array(
+				'@type'      => array( 'Organization', 'Brand' ),
+				'inLanguage' => 'en-US',
+			),
 		);
 	}
 
@@ -58,11 +76,11 @@ final class YoastTest extends TestCase {
 	 */
 	public static function locales(): array {
 		return array(
-			'Language and region'      => array( 'pt-PT', 'pt_PT' ),
-			'Brazilian Portuguese'     => array( 'pt-BR', 'pt_BR' ),
-			'Language only'            => array( 'pt', 'en_US' ),
-			'Script, not a region'     => array( 'zh-Hant', 'en_US' ),
-			'No page language'         => array( '', 'en_US' ),
+			'Language and region'  => array( 'pt-PT', 'pt_PT' ),
+			'Brazilian Portuguese' => array( 'pt-BR', 'pt_BR' ),
+			'Language only'        => array( 'pt', 'en_US' ),
+			'Script, not a region' => array( 'zh-Hant', 'en_US' ),
+			'No page language'     => array( '', 'en_US' ),
 		);
 	}
 

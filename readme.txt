@@ -134,6 +134,7 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 == Changelog ==
 
 = TBA =
+* [TWEAK] After activating the plugin, its settings on Settings › Writing open
 * [FIX] With the experimental locale switch on, pages in English made the plugin offer, and install in the background, translations for another English variant, such as South African English, which no page needed
 
 = 3.4 - 2026-10-20 =

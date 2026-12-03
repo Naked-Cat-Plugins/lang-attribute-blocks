@@ -8,13 +8,13 @@
 namespace NakedCatPlugins\LangAttr\Tests;
 
 use NakedCatPlugins\LangAttr\Lang_Attribute_Blocks;
-use PHPUnit\Framework\TestCase as PHPUnitTestCase;
 
 /**
- * Creates fixtures and guarantees they are removed again, and puts back the global state
- * (current user, query, text direction, request superglobals) the tests change.
+ * Creates pages and guarantees they are removed again, and puts back the global state
+ * (current user, query, text direction, request superglobals) the tests change. Everything else
+ * comes from the shared library's NakedCat_Tests_TestCase.
  */
-abstract class TestCase extends PHPUnitTestCase {
+abstract class TestCase extends \NakedCat_Tests_TestCase {
 
 	/**
 	 * The plugin instance under test.
@@ -110,40 +110,9 @@ abstract class TestCase extends PHPUnitTestCase {
 	}
 
 	/**
-	 * Log in as an administrator from the install.
+	 * Log in as an administrator, created for the test and removed again.
 	 */
 	protected function log_in_as_admin(): void {
-		$admins = get_users(
-			array(
-				'role'   => 'administrator',
-				'number' => 1,
-				'fields' => 'ID',
-			)
-		);
-		$this->assertNotEmpty( $admins, 'The install needs an administrator.' );
-		wp_set_current_user( (int) $admins[0] );
-	}
-
-	/**
-	 * Call one of the plugin's private methods.
-	 *
-	 * @param string $method Method name.
-	 * @param array  $args   Arguments.
-	 * @return mixed The method's return value.
-	 */
-	protected function call_private( string $method, array $args = array() ) {
-		$reflection = new \ReflectionMethod( $this->plugin, $method );
-		return $reflection->invokeArgs( $this->plugin, $args );
-	}
-
-	/**
-	 * Set one of the plugin's private properties.
-	 *
-	 * @param string $property Property name.
-	 * @param mixed  $value    Value.
-	 */
-	protected function set_private( string $property, $value ): void {
-		$reflection = new \ReflectionProperty( $this->plugin, $property );
-		$reflection->setValue( $this->plugin, $value );
+		$this->as_user( $this->make_user( 'administrator' ) );
 	}
 }

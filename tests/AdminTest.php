@@ -13,19 +13,12 @@ namespace NakedCatPlugins\LangAttr\Tests;
 final class AdminTest extends TestCase {
 
 	/**
-	 * Clear the cached website language before each test.
+	 * Clear the cached website language before each test. The library puts the original back
+	 * afterwards, so a forced locale does not leak into other tests.
 	 */
 	protected function setUp(): void {
 		parent::setUp();
-		$this->set_private( 'website_language', null );
-	}
-
-	/**
-	 * Clear it again, so a forced locale does not leak into other tests.
-	 */
-	protected function tearDown(): void {
-		$this->set_private( 'website_language', null );
-		parent::tearDown();
+		$this->set_property( $this->plugin, 'website_language', null );
 	}
 
 	/**
@@ -41,7 +34,7 @@ final class AdminTest extends TestCase {
 		add_filter( 'locale', $site );
 		add_filter( 'determine_locale', $user );
 		$bloginfo = get_bloginfo( 'language' );
-		$language = $this->call_private( 'get_website_language' );
+		$language = $this->call_private( $this->plugin, 'get_website_language' );
 		remove_filter( 'locale', $site );
 		remove_filter( 'determine_locale', $user );
 
@@ -58,9 +51,9 @@ final class AdminTest extends TestCase {
 			++$switches;
 		};
 		add_action( 'change_locale', $count );
-		$first  = $this->call_private( 'get_website_language' );
+		$first  = $this->call_private( $this->plugin, 'get_website_language' );
 		$before = $switches;
-		$second = $this->call_private( 'get_website_language' );
+		$second = $this->call_private( $this->plugin, 'get_website_language' );
 		remove_action( 'change_locale', $count );
 
 		$this->assertSame( $first, $second );

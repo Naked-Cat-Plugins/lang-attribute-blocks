@@ -42,4 +42,45 @@ function init_plugin() {
 // Initialize the plugin
 init_plugin();
 
+/**
+ * On activation, ask for the settings to open on the next wp-admin page: only when the plugin is
+ * activated alone in wp-admin, never on a bulk activation, the REST API or WP-CLI.
+ *
+ * @return void
+ */
+function activation() {
+	if (
+		( defined( 'WP_CLI' ) && WP_CLI )
+		|| ! is_admin()
+		|| isset( $_REQUEST['checked'] ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	) {
+		return;
+	}
+	set_transient( 'nakedcatplugins_lang_attr_activation_redirect_' . get_current_user_id(), true, 30 );
+}
+register_activation_hook( __FILE__, __NAMESPACE__ . '\\activation' );
+
+/**
+ * Open the plugin's settings, on Settings > Writing, after a single activation.
+ *
+ * @hook admin_init
+ * @return void
+ */
+function activation_redirect() {
+	// WP-CLI also fires admin_init, for its plugin commands, and the redirect would end the command. Do not redirect during AJAX requests either.
+	if ( wp_doing_ajax() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+		return;
+	}
+	$transient_key = 'nakedcatplugins_lang_attr_activation_redirect_' . get_current_user_id();
+	if ( get_transient( $transient_key ) ) {
+		delete_transient( $transient_key );
+		// Do not redirect on bulk activation.
+		if ( ! isset( $_GET['activate-multi'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			wp_safe_redirect( admin_url( 'options-writing.php#nakedcatplugins-lang-attr-settings' ) );
+			exit;
+		}
+	}
+}
+add_action( 'admin_init', __NAMESPACE__ . '\\activation_redirect' );
+
 /* If you're reading this you must know what you're doing ;-) Greetings from sunny Portugal! */
