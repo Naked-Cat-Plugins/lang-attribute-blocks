@@ -134,8 +134,13 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 == Changelog ==
 
 = TBA =
+* [NEW] Blocks with their own language show it next to their name in the List View (Document overview), as in “Group (pt-PT)”
+* [TWEAK] With block highlighting on, elements in the page’s own language get a faint outline on the front end, so real language changes stand out
+* [TWEAK] The language panel is named after what is being edited: “Post Language” on posts, “Product Language” on products, and so on
+* [TWEAK] The Block Language panel starts closed, like the Advanced panel
 * [TWEAK] After activating the plugin, its settings on Settings › Writing open
 * [FIX] With the experimental locale switch on, pages in English made the plugin offer, and install in the background, translations for another English variant, such as South African English, which no page needed
+* [DEV] New `nakedcatplugins_lang_attr_highlight_same_color` filter and `--nakedcatplugins-lang-attr-highlight-same-color` CSS variable for the faint highlight color
 
 = 3.4 - 2026-10-20 =
 * [NEW] Posts with their own language keep it when listed elsewhere: on the blog page, archives and search results, their title and excerpt are marked in their language, so screen readers and search engines read them correctly

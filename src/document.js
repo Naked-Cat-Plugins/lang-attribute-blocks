@@ -25,6 +25,10 @@ const PageLanguageControls = () => {
 		( select ) => select( 'core/editor' ).getCurrentPostId(),
 		[]
 	);
+	const postTypeName = useSelect(
+		( select ) => postType ? select( 'core' ).getPostType( postType )?.labels?.singular_name : undefined,
+		[ postType ]
+	);
 	const editablePostTypes = window.nakedCatPluginsLangAttributeBlocks?.editablePostTypes || [];
 	const isEditablePostType = !! postType && editablePostTypes.includes( postType );
 	const isTemplateEditor = postType === 'wp_template';
@@ -90,7 +94,14 @@ const PageLanguageControls = () => {
 	return (
 		<PluginDocumentSettingPanel
 			name="nakedcatplugins-page-lang-panel"
-			title={ isTemplateEditor ? __( 'Template Language', 'lang-attribute-blocks' ) : __( 'Page Language', 'lang-attribute-blocks' ) }
+			title={ isTemplateEditor
+				? __( 'Template Language', 'lang-attribute-blocks' )
+				: sprintf(
+					/* translators: %s: Post type singular name, like Page, Post or Product */
+					__( '%s Language', 'lang-attribute-blocks' ),
+					postTypeName || __( 'Page', 'lang-attribute-blocks' )
+				)
+			}
 		>
 			<LangCodeControl
 				label={ __( 'Language Code', 'lang-attribute-blocks' ) }

@@ -956,14 +956,23 @@ final class Lang_Attribute_Blocks {
 				$this->maybe_add_custom_highlight_color();
 				// Outline the whole page when it has its own (or its template's) language. Done here rather
 				// than with a class on <html>, which would clash with the class many themes print there.
-				if ( is_singular() ) {
-					$page_lang_and_dir = $this->get_page_lang_and_dir( get_queried_object_id() );
-					if ( ! empty( $page_lang_and_dir['lang'] ) ) {
-						wp_add_inline_style(
-							'nakedcatplugins-lang-attribute-blocks-style',
-							'html { outline: 3px dashed var(--nakedcatplugins-lang-attr-highlight-color) !important; outline-offset: -3px; }'
-						);
-					}
+				$page_lang = is_singular() ? $this->get_page_lang_and_dir( get_queried_object_id() )['lang'] : '';
+				if ( '' !== $page_lang ) {
+					wp_add_inline_style(
+						'nakedcatplugins-lang-attribute-blocks-style',
+						'html { outline: 3px dashed var(--nakedcatplugins-lang-attr-highlight-color) !important; outline-offset: -3px; }'
+					);
+				}
+				// A faint outline for elements in the page's own language: their lang is correct, often on
+				// purpose, and a real language change must still stand out. Only the exact same code: a more
+				// or less precise one (pt on a pt-PT page) is worth seeing. CSS cannot compare two attributes,
+				// so the rule names the language, and html[lang] keeps it right if something else changes it.
+				$same_lang = '' !== $page_lang ? $page_lang : $this->get_website_language();
+				if ( preg_match( '/^[A-Za-z0-9-]+$/', $same_lang ) ) {
+					wp_add_inline_style(
+						'nakedcatplugins-lang-attribute-blocks-style',
+						"html[lang=\"{$same_lang}\" i] body:not(.block-editor-page) [lang=\"{$same_lang}\" i] { outline-color: var(--nakedcatplugins-lang-attr-highlight-same-color) !important; }"
+					);
 				}
 			}
 		}
@@ -989,6 +998,21 @@ final class Lang_Attribute_Blocks {
 			wp_add_inline_style(
 				'nakedcatplugins-lang-attribute-blocks-style',
 				":root { --nakedcatplugins-lang-attr-highlight-color: {$custom_color}; }"
+			);
+		}
+
+		/**
+		 * Filter the faint highlight color for elements in the page's own language, on the front end.
+		 *
+		 * @param string $color The highlight color in any valid CSS format, or "transparent" to hide it.
+		 *                      Default: 'rgba(255, 0, 0, 0.15)'
+		 */
+		$same_color = apply_filters( 'nakedcatplugins_lang_attr_highlight_same_color', '' );
+
+		if ( ! empty( $same_color ) ) {
+			wp_add_inline_style(
+				'nakedcatplugins-lang-attribute-blocks-style',
+				":root { --nakedcatplugins-lang-attr-highlight-same-color: {$same_color}; }"
 			);
 		}
 	}
@@ -1087,12 +1111,16 @@ final class Lang_Attribute_Blocks {
 		// Checks the language code as it is typed. add_meta_boxes runs before the admin header, so the style still prints.
 		wp_enqueue_script( $this->register_lang_code_assets() );
 
-		foreach ( get_post_types( array( 'public' => true ), 'names' ) as $post_type ) {
+		foreach ( get_post_types( array( 'public' => true ), 'objects' ) as $post_type ) {
 			add_meta_box(
 				'nakedcatplugins_page_language',
-				__( 'Page Language', 'lang-attribute-blocks' ),
+				sprintf(
+					/* translators: %s: Post type singular name, like Page, Post or Product */
+					__( '%s Language', 'lang-attribute-blocks' ),
+					$post_type->labels->singular_name
+				),
 				array( $this, 'render_classic_editor_metabox' ),
-				$post_type,
+				$post_type->name,
 				'side',
 				'default'
 			);
