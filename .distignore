@@ -21,6 +21,10 @@
 *phpunit.xml.dist*
 *.phpunit.cache*
 *phpstan.neon.dist*
+*playwright.config.js*
+*specs*
+*test-results*
+*playwright-report*
 
 # Local ZIP creation tool
 *createzip.command*

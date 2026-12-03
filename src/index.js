@@ -7,11 +7,13 @@
 
 import './index.scss';
 
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { InspectorControls } from '@wordpress/block-editor';
 import { SelectControl, PanelBody } from '@wordpress/components';
 import { createHigherOrderComponent } from '@wordpress/compose';
 import { addFilter } from '@wordpress/hooks';
+import { select } from '@wordpress/data';
+import { store as blocksStore } from '@wordpress/blocks';
 import { LangCodeControl } from './lang-code-control';
 
 /**
@@ -42,7 +44,7 @@ const addLangAttributesToGroupBlock = createHigherOrderComponent( ( BlockEdit ) 
 				<InspectorControls>
 					<PanelBody
 						title={ __( 'Block Language', 'lang-attribute-blocks' ) }
-						initialOpen={ true }
+						initialOpen={ false }
 					>
 						<LangCodeControl
 							label={ __( 'Language Code', 'lang-attribute-blocks' ) }
@@ -131,6 +133,47 @@ addFilter(
 	'blocks.registerBlockType',
 	'lang-attribute-blocks/add-lang-and-dir-attributes',
 	addLangAndDirAttributes
+);
+
+/**
+ * Show the block's language next to its name in the List View (Document overview), as
+ * "Group (pt-PT)". Wraps the label WordPress already gives the block, so a custom name or a
+ * variation's title (Row, Stack) is kept. Runs after core's own label filter (priority 10),
+ * which only adds the custom name label to blocks without one.
+ */
+function addLangToListViewLabel( settings, name ) {
+	if (
+		! window.nakedCatPluginsLangAttributeBlocks?.supportedBlocks?.includes( name )
+	) {
+		return settings;
+	}
+	const originalLabel = settings.__experimentalLabel;
+	return {
+		...settings,
+		__experimentalLabel: ( attributes, options ) => {
+			const label = originalLabel ? originalLabel( attributes, options ) : undefined;
+			const lang = ( attributes?.lang || '' ).trim();
+			if ( options?.context !== 'list-view' || ! lang ) {
+				return label;
+			}
+			const baseLabel = label
+				|| select( blocksStore ).getActiveBlockVariation( name, attributes )?.title
+				|| settings.title;
+			return sprintf(
+				/* translators: 1: Block name, like Group, 2: Block language code, like pt-PT */
+				__( '%1$s (%2$s)', 'lang-attribute-blocks' ),
+				baseLabel,
+				lang
+			);
+		},
+	};
+}
+
+addFilter(
+	'blocks.registerBlockType',
+	'lang-attribute-blocks/add-lang-to-list-view-label',
+	addLangToListViewLabel,
+	20
 );
 
 // Register the filters - Only register the highlighting filter if the setting is enabled

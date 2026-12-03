@@ -5,3 +5,6 @@ createzip.command
 vendor/
 .phpunit.cache/
 .claude/settings.local.json
+specs/.fixtures.json
+test-results/
+playwright-report/
