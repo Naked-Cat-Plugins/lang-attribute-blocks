@@ -3,7 +3,7 @@ Contributors: nakedcatplugins, webdados
 Tags: language, accessibility, block editor, Gutenberg, classic editor
 Requires at least: 6.6
 Tested up to: 7.1
-Requires PHP: 7.2
+Requires PHP: 7.4
 Stable tag: 3.4
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -145,6 +145,7 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 * [TWEAK] The language panel is named after what is being edited: “Post Language” on posts, “Product Language” on products, and so on
 * [TWEAK] The Block Language panel starts closed, like the Advanced panel
 * [TWEAK] After activating the plugin, its settings on Settings › Writing open
+* [TWEAK] Requires PHP 7.4 or newer, the same as WordPress itself
 * [FIX] With the experimental locale switch on, pages in English made the plugin offer, and install in the background, translations for another English variant, such as South African English, which no page needed
 * [DEV] New `nakedcatplugins_lang_attr_highlight_same_color` filter and `--nakedcatplugins-lang-attr-highlight-same-color` CSS variable for the faint highlight color
 
