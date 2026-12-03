@@ -202,6 +202,20 @@ final class LocaleTest extends TestCase {
 	}
 
 	/**
+	 * English pages need nothing: en_US is built in, though WordPress.org lists no translations for
+	 * it, so en must not fall back to another English locale (en_ZA) and install it.
+	 */
+	public function test_english_is_never_missing(): void {
+		$this->create_page( 'en' );
+		$this->create_page( 'en-US' );
+		$missing = $this->locale->get_missing_locales( array( 'en_AU', 'en_CA', 'en_GB', 'en_NZ', 'en_ZA', 'ja' ) );
+		$this->assertSame( array(), $missing );
+		$this->create_page( 'en-GB' );
+		$missing = $this->locale->get_missing_locales( array( 'en_AU', 'en_CA', 'en_GB', 'en_NZ', 'en_ZA', 'ja' ) );
+		$this->assertSame( array( 'en_GB' ), $missing );
+	}
+
+	/**
 	 * The Plugins page link: only with the feature on, for administrators, when a language is missing.
 	 */
 	public function test_install_link(): void {

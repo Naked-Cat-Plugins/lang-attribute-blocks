@@ -335,7 +335,9 @@ final class Lang_Attribute_Blocks_Locale {
 		foreach ( $langs as $lang ) {
 			// The page's own locale, even when a related one is installed: a pt-AO page offers
 			// pt_AO although it already switches to an installed pt_PT in the meantime.
-			$locale = $this->lang_to_locale( $this->plugin->sanitize_lang_code( $lang ), $available );
+			// en_US is built in, so WordPress.org lists no translations for it: without it, an en page
+			// would fall back to the first English locale listed, such as en_ZA, and install it.
+			$locale = $this->lang_to_locale( $this->plugin->sanitize_lang_code( $lang ), array_merge( array( 'en_US' ), $available ) );
 			if ( null !== $locale && ! in_array( $locale, $installed, true ) ) {
 				$missing[] = $locale;
 			}
@@ -355,6 +357,8 @@ final class Lang_Attribute_Blocks_Locale {
 		if ( ! current_user_can( 'install_languages' ) ) {
 			return false;
 		}
+		// request_filesystem_credentials(), which wp_can_install_language_pack() needs, outside wp-admin too.
+		require_once ABSPATH . 'wp-admin/includes/file.php';
 		require_once ABSPATH . 'wp-admin/includes/translation-install.php';
 		return wp_can_install_language_pack();
 	}
