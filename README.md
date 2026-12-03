@@ -4,7 +4,13 @@ A WordPress plugin that adds `lang` and `dir` attributes to Group, Columns, Cove
 
 ## Description
 
-This plugin provides a way to ensure that language changes are correctly indicated to assistive technologies, helping a website comply with WCAG guidelines. It works at two levels: at the **block level** (Group, Columns, Cover, and other container blocks) for sections within a page written in a different language (WCAG 3.1.2), and at the **page/post level** to override the HTML `lang` and `dir` attributes for an entire page written in a different language (WCAG 3.1.1).
+This plugin provides a way to ensure that language changes are correctly indicated to assistive technologies, helping a website comply with WCAG guidelines. It works at three levels:
+
+- **Block level** (Group, Columns, Cover, and other container blocks): sections within a page written in a different language (WCAG 3.1.2), set in the “Block Language” panel.
+- **Page/post level**: overrides the HTML `lang` and `dir` attributes for an entire page written in a different language (WCAG 3.1.1), set in the Document Settings sidebar (“Page Language”, “Post Language”, and so on) or in the classic editor.
+- **Template level**: the “Template Language” panel in the Site Editor sets the language for all pages and posts using a template, unless a page or post has its own.
+
+See [readme.txt](readme.txt) for the full list of features.
 
 ## Build Instructions
 
